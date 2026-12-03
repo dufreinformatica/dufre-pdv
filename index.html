@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#072D54">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" id="mf"><link rel="apple-touch-icon" href="./icone.png"><link rel="icon" href="./icone.png">
+<title>Dufre PDV</title>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{--n:#072D54;--o:#FF5E00;--bg:#F4F6F9;--t:#10233a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--t);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(180deg,#0a3a6b,var(--n));color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 44px}
+header img{max-height:48px;width:auto;height:auto;display:block}
+header b{font-size:28px;letter-spacing:.5px}
+main{background:var(--bg);margin:-26px auto 0;border-radius:26px 26px 0 0;position:relative;padding:18px 14px;max-width:640px;min-height:72vh;box-shadow:0 -4px 14px #0002}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 3px 12px #072d5418}
+h3{margin:0 0 10px}
+input,select,button{font:inherit}
+input,select{width:100%;padding:13px;border:1px solid #d5dbe3;border-radius:12px;background:#fff;margin-bottom:10px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{border:0;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;background:#e6ebf2;color:var(--n)}
+.big{background:var(--n);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 8px;min-height:104px;border-radius:18px;margin-bottom:12px;font-size:15px;box-shadow:0 4px 10px #072d5433}
+.big.o{border:2px solid var(--o)}.big i{color:var(--o);width:34px;height:34px}
+.cta{width:100%;background:var(--o);color:#fff;padding:18px;border-radius:30px;font-size:16px}
+.pri{background:var(--o);color:#fff}.dg{background:#fde5e5;color:#b00020}
+.pl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;max-height:150px;overflow:auto}
+.pl button{background:#fff;border:1px solid #d5dbe3;font-weight:600;font-size:13px;padding:10px 12px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eef1f5}
+.it:last-child{border:0}.it .i{flex:1;min-width:0}.it small{color:#667}
+.q{display:flex;align-items:center;gap:6px}.q button{width:34px;height:34px;padding:0;border-radius:50%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e3e8ef;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;background:none;border-radius:0;color:#667;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;padding:10px 0}
+nav button.on{color:var(--o);box-shadow:inset 0 3px var(--o)}
+.ov{position:fixed;inset:0;background:#000a;z-index:35;display:none;align-items:flex-end;justify-content:center}
+.ov>div{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
+#lock{position:fixed;inset:0;z-index:30;background:var(--n);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px}
+#lock img{max-width:240px;width:100%;height:auto;display:block}#lock input{max-width:380px;text-align:center}
+#lock .id{font-size:26px;font-weight:800;letter-spacing:2px;color:var(--o)}
+.bar{height:12px;background:#e6ebf2;border-radius:8px;overflow:hidden;margin:8px 0}.bar div{height:100%;background:var(--o)}
+.tg{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:50;font-size:14px;max-width:90%}
+.ncm{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.ncm button{font-size:12px;padding:8px}
+label{font-size:12px;color:#667;font-weight:600}
+</style></head><body>
+<header><div class="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><img src="banner.png" alt="DUFRE PDV" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none;font-weight:800;font-size:26px">DUFRE PDV</span></div></header>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div class="ov" id="ov" onclick="if(event.target==this)cm()"><div id="md"></div></div>
+<div id="lock"><div class="logo" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 20px;touch-action:manipulation;user-select:none;-webkit-user-select:none"><img src="banner.png" alt="DUFRE PDV" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none;font-weight:800;font-size:34px">DUFRE PDV</span><h2 style="margin:0">Ativação do Sistema</h2></div><p id="lm" style="margin:0;opacity:.85">Informe a chave de ativação enviada pela Dufre.</p>
+<div>ID do Aparelho<div class="id" id="did"></div></div><button class="pri" onclick="cp(dev)">Copiar ID</button>
+<input id="key" placeholder="Chave de Ativação" autocapitalize="characters"><button class="pri" style="width:100%;max-width:380px" onclick="act()">Ativar Sistema</button>
+<button onclick="adminAsk()" aria-label="Administrador" style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));right:14px;background:none;color:#fff;opacity:.35;padding:10px"><i data-lucide="lock"></i></button></div>
+<script>
+const S='dufre_',$=i=>document.getElementById(i),SECRET='DUFRE_MASTER_2026';
+const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(S+k));return v==null?d:v}catch(e){return d}},W=(k,v)=>localStorage.setItem(S+k,JSON.stringify(v));
+let P=L('p',[]),H=L('v',[]),C=Object.assign({key:'',hook:'http://localhost:8080/nff',copy:true,cfop:'5102',csosn:'102',lim:81000,pass:'dufre2026'},L('c',{})),cart=[],tab=0,flt='all',scanner=null;
+let dev=L('dev',null);if(!dev){dev='DF-'+(Math.floor(Math.random()*9000)+1000);W('dev',dev)}
+const R=n=>'R$ '+Number(n).toFixed(2).replace('.',','),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),today=()=>num(new Date());
+const fd=n=>{const s=String(n);return s.slice(6)+'/'+s.slice(4,6)+'/'+s.slice(0,4)};
+const toast=(m,ms=2600)=>{const e=document.createElement('div');e.className='tg';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),ms)};
+const cp=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('Copiado!')};
+const ic=()=>lucide.createIcons();
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=1100;o.connect(g);g.connect(a.destination);g.gain.value=.25;o.start();setTimeout(()=>{o.stop();a.close()},140)}catch(e){}}
+function md(h){$('md').innerHTML=h;$('ov').style.display='flex';ic()}
+function cm(){if(scanner){const s=scanner;scanner=null;s.stop().then(()=>s.clear()).catch(()=>{})}$('ov').style.display='none'}
+/* ===== Licença ===== */
+function sign(id,t,d){let a=5381,b=52711;const s=SECRET+'|'+id+'|'+t+'|'+d;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=((a<<5)+a+c)>>>0;b=((b*33)^c)>>>0}return (a.toString(36)+b.toString(36)).toUpperCase().slice(0,8)}
+function mkKey(id,t){let d=99991231;if(t=='MEN'){const x=new Date();x.setDate(x.getDate()+30);d=num(x)}return t+'-'+d+'-'+sign(id,t,d)}
+function parseKey(k){const p=String(k).trim().toUpperCase().split('-');if(p.length!=3||!['VIT','MEN'].includes(p[0]))return null;const d=+p[1];return p[2]==sign(dev,p[0],d)?{t:p[0],exp:d}:null}
+function lic(){const t=today(),last=L('last',0);if(t<last)return 'clock';if(t>last)W('last',t);const l=L('lic',null);if(!l||!parseKey(l.k))return false;return l.exp>=t}
+function gate(){const r=lic();$('did').textContent=dev;$('lock').style.display=r===true?'none':'flex';
+$('lm').textContent=r==='clock'?'Data do aparelho inválida (relógio alterado). Corrija a data e hora do celular.':'Informe a chave de ativação enviada pela Dufre.';if(r===true)render();else ic()}
+function act(){const k=parseKey($('key').value);if(!k)return toast('Chave inválida para este aparelho');if(k.exp<today())return toast('Chave expirada');W('lic',{k:$('key').value.trim().toUpperCase(),exp:k.exp,t:k.t});toast('Sistema ativado!');gate()}
+let taps=0,tt;document.addEventListener('click',e=>{if(!e.target.closest('.logo'))return;taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;adminAsk()}});
+function adminAsk(){md('<h3>Área do Administrador</h3><input id="ap" type="password" placeholder="Senha Mestra"><button class="pri" style="width:100%" onclick="adminGo()">Entrar</button>')}
+function adminGo(){if($('ap').value!==C.pass)return toast('Senha incorreta');
+md(`<h3>Gerador de Chaves Dufre</h3><label>ID do Aparelho do cliente</label><input id="gid" placeholder="DF-0000" autocapitalize="characters"><label>Tipo</label><select id="gt"><option value="MEN">Mensal (30 dias)</option><option value="VIT">Vitalício</option></select><button class="pri" style="width:100%" onclick="gen()">Gerar Chave</button><div id="go"></div>`)}
+function gen(){const id=$('gid').value.trim().toUpperCase();if(!/^DF-\d{4}$/.test(id))return toast('ID inválido (ex: DF-1234)');const k=mkKey(id,$('gt').value);window._k=k;
+$('go').innerHTML=`<div class="card" style="margin-top:12px;word-break:break-all;font-weight:800;font-size:18px">${k}</div><button class="pri" style="width:100%" onclick="cp('Dufre PDV - Chave de ativação para o aparelho ${id}:\\n'+window._k)">Copiar Chave para WhatsApp</button>`}
+/* ===== Navegação ===== */
+const TABS=[['Vender','shopping-cart'],['Produtos','package'],['Histórico','history'],['Config','settings']];
+function go(i){tab=i;render()}
+function render(){$('nav').innerHTML=TABS.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="go(${i})"><i data-lucide="${t[1]}"></i>${t[0]}</button>`).join('');
+[vVender,vProd,vHist,vConf][tab]();ic()}
+/* ===== Vender ===== */
+function vVender(){$('v').innerHTML=`<div class="row"><button class="big" onclick="scan(onScan)"><i data-lucide="scan-barcode"></i>Bipar Código</button><button class="big o" onclick="go(1);editP(null,true)"><i data-lucide="camera"></i>Foto com IA (NCM)</button></div>
+<input id="q" placeholder="Buscar produto..." oninput="pl()"><div class="pl" id="pl"></div>
+<div class="card"><h3>Carrinho de Venda</h3><div id="ct"></div></div>
+<input id="cpf" inputmode="numeric" placeholder="CPF/CNPJ do Cliente (Opcional)" oninput="mask(this)"><button class="cta" id="fin" onclick="fin()"></button>`;pl();ct()}
+function pl(){const q=($('q')?.value||'').toLowerCase();const l=P.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.code.includes(q));
+$('pl').innerHTML=l.length?l.map(p=>`<button onclick="add('${p.id}')">${esc(p.nome)}<br><small>${R(p.preco)}</small></button>`).join(''):'<small>Nenhum produto. Cadastre na aba Produtos.</small>'}
+const tot=()=>cart.reduce((s,c)=>s+c.q*P.find(p=>p.id==c.id).preco,0);
+function add(id){const c=cart.find(x=>x.id==id);c?c.q++:cart.push({id,q:1});ct()}
+function chg(id,d){const c=cart.find(x=>x.id==id);c.q+=d;if(c.q<1)cart=cart.filter(x=>x!=c);ct()}
+function ct(){cart=cart.filter(c=>P.find(p=>p.id==c.id));$('ct').innerHTML=cart.length?cart.map(c=>{const p=P.find(x=>x.id==c.id);return `<div class="it"><b>${c.q}x</b><div class="i"><div>${esc(p.nome)}</div><small>NCM ${esc(p.ncm)}</small><div><b>${R(p.preco*c.q)}</b></div></div><div class="q"><button onclick="chg('${p.id}',-1)">−</button><button onclick="chg('${p.id}',1)">+</button></div></div>`}).join(''):'<small>Carrinho vazio</small>';
+$('fin').textContent='FINALIZAR E ENVIAR PARA NFF - '+R(tot())}
+function mask(e){let v=e.value.replace(/\D/g,'').slice(0,14);e.value=v.length<=11?v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'):v.replace(/(\d{2})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1/$2').replace(/(\d{4})(\d{1,2})$/,'$1-$2')}
+function mkJson(s){return{cpf_cliente:s.cpf,total_venda:s.total,itens:s.itens}}
+async function send(s){const j=JSON.stringify(mkJson(s),null,2);if(C.copy)cp(j);try{await fetch(C.hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(mkJson(s))})}catch(e){}return j}
+async function fin(){if(!cart.length)return toast('Carrinho vazio');
+const itens=cart.map(c=>{const p=P.find(x=>x.id==c.id);return{nome:p.nome,quantidade:c.q,valor_unitario:+p.preco,ncm:p.ncm,cfop:p.cfop,csosn:p.csosn,unidade:p.un}});
+const s={id:Date.now(),data:new Date().toISOString(),cpf:$('cpf').value.replace(/\D/g,''),total:+tot().toFixed(2),itens};H.unshift(s);W('v',H);cart=[];await send(s);
+md(`<h3 style="color:#1a8f3c">✔ Venda finalizada</h3><p>Total: <b>${R(s.total)}</b><br>Dados enviados ao MacroDroid${C.copy?' e copiados para a área de transferência':''}.</p><button class="pri" style="width:100%" onclick="cm();vVender()">OK</button>`);vVender()}
+/* ===== Scanner ===== */
+function scan(cb){md('<h3>Aponte para o código de barras</h3><div id="rd" style="width:100%"></div><button style="width:100%;margin-top:10px" onclick="cm()">Cancelar</button>');
+scanner=new Html5Qrcode('rd');scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:160}},t=>{beep();cm();cb(t)},()=>{}).catch(e=>{toast('Não foi possível abrir a câmera');cm()})}
+function onScan(t){const p=P.find(x=>x.code==t);if(p){add(p.id);toast(p.nome+' adicionado')}else{go(1);editP(null,false,t)}}
+/* ===== Produtos ===== */
+const NCMS=[['Mouse','84716053'],['Teclado','84716052'],['Cabo USB/Dados','85444200'],['Adaptador/Plugue','85366990'],['Smartphone','85171300'],['Fone de ouvido','85183000'],['Caixa de som','85182100'],['Carregador/Fonte','85044010'],['Bateria Li-ion','85076000'],['Pen drive','85235110'],['HD','84717012'],['Webcam','85258929'],['Capa/Película','39269090'],['Televisor','85287200'],['Notebook','84713019']];
+function vProd(){$('v').innerHTML=`<button class="pri" style="width:100%;margin-bottom:10px" onclick="editP(null)">+ Novo Produto</button><input id="pq" placeholder="Buscar produto..." oninput="pLs()"><div class="card" id="pls"></div>`;pLs()}
+function pLs(){const q=($('pq')?.value||'').toLowerCase();const l=P.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.code.includes(q));
+$('pls').innerHTML=l.length?l.map(p=>`<div class="it"><div class="i"><b>${esc(p.nome)}</b><br><small>${esc(p.code)||'sem código'} · NCM ${esc(p.ncm)}</small><div><b>${R(p.preco)}</b></div></div><button onclick="editP('${p.id}')">Editar</button><button class="dg" onclick="delP('${p.id}')">✕</button></div>`).join(''):'<small>Nenhum produto cadastrado.</small>'}
+function delP(id){if(confirm('Excluir produto?')){P=P.filter(p=>p.id!=id);W('p',P);pLs()}}
+function editP(id,photo,code){const p=P.find(x=>x.id==id)||{code:code||'',nome:'',preco:'',ncm:'',cfop:C.cfop,csosn:C.csosn,un:'UN'};
+md(`<h3>${id?'Editar':'Cadastro Rápido'}</h3>
+<div class="card" style="background:#f7f9fc"><b>Identificar com IA (Gemini)</b><div class="row" style="margin:8px 0"><button onclick="$('ph').click()"><i data-lucide="camera"></i> Foto</button><button onclick="scan(t=>{$('f_code').value=t;eanLook()})"><i data-lucide="scan-barcode"></i> Código</button></div>
+<input type="file" id="ph" accept="image/*" capture="environment" hidden onchange="$('phs').textContent='Foto pronta ✔'"><small id="phs"></small>
+<div class="row" style="margin-top:8px"><input id="hint" placeholder="Diga marca ou modelo para ajudar a IA..." style="flex:1"><button style="flex:0 0 54px;height:48px" onclick="mic()"><i data-lucide="mic"></i></button></div>
+<button class="pri" style="width:100%" onclick="ia()">Identificar com IA</button><div id="iaerr" style="color:#b00020;font-size:13px;margin-top:8px;word-break:break-word"></div></div>
+<label>Código de Barras</label><div class="row"><input id="f_code" value="${esc(p.code)}" inputmode="numeric" style="flex:1"><button style="flex:0 0 110px;height:48px" onclick="eanLook()">Consultar</button></div>
+<label>Nome</label><input id="f_nome" value="${esc(p.nome)}"><label>Preço (R$)</label><input id="f_preco" value="${p.preco}" inputmode="decimal">
+<label>NCM (8 dígitos) — toque para escolher</label><input id="f_ncm" value="${esc(p.ncm)}" inputmode="numeric" maxlength="8"><div class="ncm">${NCMS.map(n=>`<button onclick="$('f_ncm').value='${n[1]}'">${n[0]}</button>`).join('')}</div>
+<div class="row"><div><label>CFOP</label><input id="f_cfop" value="${p.cfop}"></div><div><label>CSOSN</label><input id="f_csosn" value="${p.csosn}"></div><div><label>Unid.</label><input id="f_un" value="${p.un}"></div></div>
+<button class="cta" onclick="saveP('${id||''}')">SALVAR NO CATÁLOGO</button>
+<small style="display:block;margin-top:8px;color:#667">Confira NCM/CFOP/CSOSN com seu contador.</small>`);if(photo)setTimeout(()=>$('ph').click(),300)}
+function saveP(id){const o={id:id||String(Date.now()),code:$('f_code').value.trim(),nome:$('f_nome').value.trim(),preco:parseFloat(String($('f_preco').value).replace(',','.')),ncm:$('f_ncm').value.replace(/\D/g,''),cfop:$('f_cfop').value||C.cfop,csosn:$('f_csosn').value||C.csosn,un:$('f_un').value||'UN'};
+if(!o.nome||isNaN(o.preco))return toast('Informe nome e preço');if(o.ncm.length!=8)return toast('NCM precisa ter 8 dígitos');
+const i=P.findIndex(p=>p.id==o.id);i>=0?P[i]=o:P.push(o);W('p',P);cm();render()}
+async function eanLook(){const c=$('f_code').value.trim();if(!c)return toast('Informe o código');toast('Consultando...');
+try{const r=await fetch('https://brasilapi.com.br/api/gtin/v1/'+c);if(!r.ok)throw 0;const d=await r.json();const n=d.description||d.name||d.nome;if(n)$('f_nome').value=n;const nc=String(d.ncm?.code||d.ncm||'').replace(/\D/g,'');if(nc.length==8)$('f_ncm').value=nc;toast('Dados preenchidos')}catch(e){toast('EAN não encontrado. Use a foto com IA ou preencha manualmente.')}}
+function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Voz não suportada neste navegador');const r=new SR();r.lang='pt-BR';r.onresult=e=>{$('hint').value=e.results[0][0].transcript};r.onerror=()=>toast('Erro no microfone');r.start();toast('Fale agora...')}
+function img64(f){return new Promise(async(ok,no)=>{
+const out=src=>{try{const w=src.width||src.naturalWidth,h=src.height||src.naturalHeight;if(!w||!h)throw 0;const k=Math.min(1,800/w),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+const u=c.toDataURL('image/jpeg',0.8);ok(u.replace(/^data:image\/jpeg;base64,/,''))}catch(e){no(new Error('Falha ao converter a imagem para JPEG'))}};
+try{if(window.createImageBitmap){const b=await createImageBitmap(f,{imageOrientation:'from-image'});out(b);return}}catch(e){}
+const r=new FileReader();r.onerror=()=>no(new Error('Falha ao ler o arquivo da foto'));
+r.onload=()=>{const im=new Image();im.onload=()=>out(im);im.onerror=()=>no(new Error('Não foi possível decodificar a imagem (formato não suportado?)'));im.src=r.result};r.readAsDataURL(f)})}
+const emsg=e=>(e&&(e.message||e.error?.message))||(typeof e==='string'?e:'')||(e&&e.type)||'erro desconhecido';
+function iaErr(m){const b=$('iaerr');if(b)b.textContent=m?'⚠ '+m:''}
+async function ia(){const key=(C.key||'').trim();if(!key)return toast('Informe a chave Gemini em Config');const f=$('ph').files[0],hint=$('hint').value.trim();if(!f&&!hint)return toast('Tire uma foto ou digite uma dica');
+iaErr('');toast('IA identificando...');
+const parts=[{text:'Você é especialista fiscal brasileiro em produtos de informática e eletrônicos. Identifique o produto e responda SOMENTE JSON estrito: {"nome":"Nome curto para nota fiscal","ncm":"8 dígitos NCM"}. Dica do usuário (marca/modelo): '+(hint||'nenhuma')}];
+const url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key);
+try{if(f)parts.push({inline_data:{mime_type:'image/jpeg',data:await img64(f)}});
+const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})});
+const raw=await r.text();let d=null;try{d=JSON.parse(raw)}catch(_){}
+if(!r.ok)throw new Error('HTTP '+r.status+': '+(d?.error?.message||raw.slice(0,200)||r.statusText));
+const cand=d?.candidates?.[0];if(!cand)throw new Error('Sem resposta da IA'+(d?.promptFeedback?.blockReason?' (bloqueado: '+d.promptFeedback.blockReason+')':''));
+const t=(cand.content?.parts||[]).map(x=>x.text||'').join('').replace(/```json|```/g,'').trim();if(!t)throw new Error('Resposta vazia (motivo: '+(cand.finishReason||'?')+')');
+let j;try{j=JSON.parse(t)}catch(_){throw new Error('Resposta inválida da IA: '+t.slice(0,100))}
+if(j.nome)$('f_nome').value=j.nome;const n=String(j.ncm||'').replace(/\D/g,'');if(n.length==8)$('f_ncm').value=n;toast('Campos preenchidos pela IA')}
+catch(e){const m=emsg(e);console.error('Gemini',e);iaErr(m);toast('Falha na IA: '+m,6000)}}
+/* ===== Histórico ===== */
+function vHist(){const y=new Date().getFullYear(),fat=H.filter(s=>new Date(s.data).getFullYear()==y).reduce((a,s)=>a+s.total,0),pc=Math.min(100,fat/C.lim*100),l=lic(),li=L('lic',null);
+$('v').innerHTML=`<div class="card"><small>Faturamento acumulado em ${y}</small><h2 style="margin:4px 0">${R(fat)}</h2><div class="bar"><div style="width:${pc}%"></div></div><small>${pc.toFixed(1)}% do limite MEI (${R(C.lim)})</small><hr style="border:0;border-top:1px solid #eef1f5;margin:10px 0"><small>${li&&li.exp==99991231?'Licença Vitalícia':li?'Expira em '+fd(li.exp):'Sem licença'}</small></div>
+<div class="row" style="margin-bottom:10px">${[['hoje','Hoje'],['mes','Este Mês'],['all','Todos']].map(f=>`<button class="${flt==f[0]?'pri':''}" onclick="flt='${f[0]}';vHist();ic()">${f[1]}</button>`).join('')}</div>
+<div class="row" style="margin-bottom:10px"><button class="pri" onclick="pdf()">Exportar PDF</button><button class="pri" onclick="xls()">Exportar Excel</button></div>
+<div class="card">${fl().map(s=>`<div class="it"><div class="i"><b>${R(s.total)}</b> · ${new Date(s.data).toLocaleString('pt-BR')}<br><small>${s.itens.map(i=>i.quantidade+'x '+esc(i.nome)).join(', ')}${s.cpf?' · '+s.cpf:''}</small></div><button onclick="resend(${s.id})">Reenviar NFF</button></div>`).join('')||'<small>Nenhuma venda.</small>'}</div>
+<div class="row"><button onclick="bkE()">Exportar Backup</button><button onclick="$('bki').click()">Importar Backup</button></div><input type="file" id="bki" accept=".json" hidden onchange="bkI(this.files[0])">`}
+function fl(){const n=new Date();return H.filter(s=>{const d=new Date(s.data);return flt=='all'||(flt=='hoje'&&d.toDateString()==n.toDateString())||(flt=='mes'&&d.getMonth()==n.getMonth()&&d.getFullYear()==n.getFullYear())})}
+async function resend(id){const s=H.find(x=>x.id==id);await send(s);toast('Venda reenviada')}
+function banner64(){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);ok({d:c.toDataURL('image/png'),w:c.width,h:c.height})}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src='banner.png'})}
+async function pdf(){const l=fl(),d=new jspdf.jsPDF(),b=await banner64();d.setFillColor(7,45,84);d.rect(0,0,210,28,'F');
+let ok=false;if(b){try{const h=20,w=Math.min(h*b.w/b.h,120);d.addImage(b.d,'PNG',(210-w)/2,4,w,h);ok=true}catch(e){}}
+if(!ok){d.setTextColor(255);d.setFontSize(18);d.text('Dufre PDV - Relatório de Vendas',14,17)}
+d.setTextColor(0);d.setFontSize(11);
+d.text('Total: '+R(l.reduce((a,s)=>a+s.total,0))+'   |   Vendas: '+l.length,14,34);
+d.autoTable({startY:40,head:[['Data','Itens','CPF/CNPJ','Total']],body:l.map(s=>[new Date(s.data).toLocaleString('pt-BR'),s.itens.map(i=>i.quantidade+'x '+i.nome).join('; '),s.cpf||'-',R(s.total)]),headStyles:{fillColor:[255,94,0]},styles:{fontSize:9}});d.save('dufre-vendas.pdf')}
+function xls(){const rows=[];fl().forEach(s=>s.itens.forEach(i=>rows.push({Data:new Date(s.data).toLocaleString('pt-BR'),'CPF/CNPJ':s.cpf,Produto:i.nome,Qtd:i.quantidade,'Valor Unit.':i.valor_unitario,Subtotal:i.quantidade*i.valor_unitario,NCM:i.ncm,CFOP:i.cfop,CSOSN:i.csosn,Un:i.unidade,'Total Venda':s.total})));
+const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Vendas');XLSX.writeFile(wb,'dufre-vendas.xlsx')}
+function bkE(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({p:P,v:H,c:C})],{type:'application/json'}));a.download='dufre-backup-'+today()+'.json';a.click()}
+function bkI(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.p)||!Array.isArray(d.v))throw 0;P=d.p;H=d.v;if(d.c)C=Object.assign(C,d.c);W('p',P);W('v',H);W('c',C);toast('Backup restaurado');render()}catch(e){toast('Arquivo inválido')}};r.readAsText(f)}
+/* ===== Config ===== */
+function vConf(){$('v').innerHTML=`<div class="card"><h3>Inteligência Artificial</h3><label>Chave API Google Gemini</label><input id="c_key" type="password" value="${esc(C.key)}"></div>
+<div class="card"><h3>Automação MacroDroid</h3><label>URL do Webhook</label><input id="c_hook" value="${esc(C.hook)}"><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="c_copy" ${C.copy?'checked':''} style="width:auto;margin:0"> Copiar JSON da venda ao finalizar</label></div>
+<div class="card"><h3>Padrões Fiscais</h3><div class="row"><div><label>CFOP</label><input id="c_cfop" value="${C.cfop}"></div><div><label>CSOSN</label><input id="c_csosn" value="${C.csosn}"></div></div><label>Limite MEI (R$)</label><input id="c_lim" value="${C.lim}" inputmode="decimal"><label>Senha Mestra (admin)</label><input id="c_pass" type="password" value="${esc(C.pass)}"></div>
+<button class="cta" onclick="saveC()">SALVAR CONFIGURAÇÕES</button><button style="width:100%;margin-top:10px" onclick="demo()">Carregar 5 produtos de exemplo</button>`}
+function saveC(){C={key:$('c_key').value.trim(),hook:$('c_hook').value.trim(),copy:$('c_copy').checked,cfop:$('c_cfop').value||'5102',csosn:$('c_csosn').value||'102',lim:parseFloat($('c_lim').value)||81000,pass:$('c_pass').value||'dufre2026'};W('c',C);toast('Configurações salvas')}
+function demo(){[['Mouse C3 Tech c/ Fio',35,'84716053'],['Cabo USB-C Turbo',25,'85444200'],['Teclado USB ABNT2',59.9,'84716052'],['Fone de Ouvido P2',29.9,'85183000'],['Pen Drive 32GB',39.9,'85235110']].forEach((x,i)=>P.push({id:'d'+Date.now()+i,code:'',nome:x[0],preco:x[1],ncm:x[2],cfop:C.cfop,csosn:C.csosn,un:'UN'}));W('p',P);toast('Produtos de exemplo adicionados')}
+/* ===== Init ===== */
+gate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)gate()});
+try{let ic='icone.png',st='./';try{ic=new URL('icone.png',location.href).href;st=new URL('./',location.href).href}catch(e){}
+const mf={name:'Dufre PDV',short_name:'Dufre PDV',display:'standalone',orientation:'portrait',start_url:st,background_color:'#072D54',theme_color:'#072D54',icons:[{src:ic,sizes:'192x192',type:'image/png',purpose:'any'},{src:ic,sizes:'512x512',type:'image/png',purpose:'any'}]};
+$('mf').setAttribute('href','data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(mf)))}catch(e){console.warn('manifest',e)}
+</script></body></html>
