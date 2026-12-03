@@ -17,9 +17,9 @@
 :root{--n:#072D54;--o:#FF5E00;--bg:#F4F6F9;--t:#10233a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--t);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{background:#072D54;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 12px 40px}
-header img{height:68px;width:auto;max-width:90%;object-fit:contain;mix-blend-mode:lighten;display:block}
-header .logo{display:flex;justify-content:center;max-width:100%}
+header{background:#022B54;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 12px 28px}
+header .logo{display:block;overflow:hidden;width:260px;max-width:78%;flex:none}
+header img{width:100%;height:auto;max-width:none;object-fit:contain;transform:scale(1.25);mix-blend-mode:lighten;display:block}
 header b{font-size:28px;letter-spacing:.5px}
 main{background:var(--bg);margin:-26px auto 0;border-radius:26px 26px 0 0;position:relative;padding:18px 14px;max-width:640px;min-height:72vh;box-shadow:0 -4px 14px #0002}
 .card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 3px 12px #072d5418}
@@ -54,6 +54,7 @@ label{font-size:12px;color:#667;font-weight:600}
 <main id="v"></main>
 <nav id="nav"></nav>
 <div class="ov" id="ov" onclick="if(event.target==this)cm()"><div id="md"></div></div>
+<div class="ov" id="ov2" style="z-index:45" onclick="if(event.target==this)cm2()"><div id="md2"></div></div>
 <div id="lock"><div class="logo" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 20px;touch-action:manipulation;user-select:none;-webkit-user-select:none"><img src="banner.png" alt="DUFRE PDV" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none;font-weight:800;font-size:34px">DUFRE PDV</span><h2 style="margin:0">Ativação do Sistema</h2></div><p id="lm" style="margin:0;opacity:.85">Informe a chave de ativação enviada pela Dufre.</p>
 <div>ID do Aparelho<div class="id" id="did"></div></div><button class="pri" onclick="cp(dev)">Copiar ID</button>
 <input id="key" placeholder="Chave de Ativação" autocapitalize="characters"><button class="pri" style="width:100%;max-width:380px" onclick="act()">Ativar Sistema</button>
@@ -63,6 +64,7 @@ const S='dufre_',$=i=>document.getElementById(i),SECRET='DUFRE_MASTER_2026';
 const L=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(S+k));return v==null?d:v}catch(e){return d}},W=(k,v)=>localStorage.setItem(S+k,JSON.stringify(v));
 let P=L('p',[]),H=L('v',[]),C=Object.assign({key:'',hook:'http://localhost:8080/nff',copy:true,cfop:'5102',csosn:'102',lim:81000,pass:'dufre2026'},L('c',{})),cart=[],tab=0,flt='all',scanner=null;
 let dev=L('dev',null);if(!dev){dev='DF-'+(Math.floor(Math.random()*9000)+1000);W('dev',dev)}
+const pf=v=>parseFloat(String(v).replace(',','.')),pv=p=>'<b>'+R(p.preco)+'</b>'+(p.ant!==''&&p.ant!=null&&!isNaN(p.ant)?' <small style="color:#889;font-weight:400">Ant: '+R(p.ant)+'</small>':'');
 const R=n=>'R$ '+Number(n).toFixed(2).replace('.',','),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),today=()=>num(new Date());
 const fd=n=>{const s=String(n);return s.slice(6)+'/'+s.slice(4,6)+'/'+s.slice(0,4)};
@@ -71,7 +73,9 @@ const cp=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const a=d
 const ic=()=>lucide.createIcons();
 function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=1100;o.connect(g);g.connect(a.destination);g.gain.value=.25;o.start();setTimeout(()=>{o.stop();a.close()},140)}catch(e){}}
 function md(h){$('md').innerHTML=h;$('ov').style.display='flex';ic()}
-function cm(){if(scanner){const s=scanner;scanner=null;s.stop().then(()=>s.clear()).catch(()=>{})}$('ov').style.display='none'}
+function stopSc(){if(scanner){const s=scanner;scanner=null;s.stop().then(()=>s.clear()).catch(()=>{})}}
+function cm2(){stopSc();$('ov2').style.display='none'}
+function cm(){cm2();$('ov').style.display='none'}
 /* ===== Licença ===== */
 function sign(id,t,d){let a=5381,b=52711;const s=SECRET+'|'+id+'|'+t+'|'+d;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=((a<<5)+a+c)>>>0;b=((b*33)^c)>>>0}return (a.toString(36)+b.toString(36)).toUpperCase().slice(0,8)}
 function mkKey(id,t){let d=99991231;if(t=='MEN'){const x=new Date();x.setDate(x.getDate()+30);d=num(x)}return t+'-'+d+'-'+sign(id,t,d)}
@@ -97,42 +101,44 @@ function vVender(){$('v').innerHTML=`<div class="row"><button class="big" onclic
 <div class="card"><h3>Carrinho de Venda</h3><div id="ct"></div></div>
 <input id="cpf" inputmode="numeric" placeholder="CPF/CNPJ do Cliente (Opcional)" oninput="mask(this)"><button class="cta" id="fin" onclick="fin()"></button>`;pl();ct()}
 function pl(){const q=($('q')?.value||'').toLowerCase();const l=P.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.code.includes(q));
-$('pl').innerHTML=l.length?l.map(p=>`<button onclick="add('${p.id}')">${esc(p.nome)}<br><small>${R(p.preco)}</small></button>`).join(''):'<small>Nenhum produto. Cadastre na aba Produtos.</small>'}
+$('pl').innerHTML=l.length?l.map(p=>`<button onclick="add('${p.id}')">${esc(p.nome)}<br><small>${pv(p)}</small></button>`).join(''):'<small>Nenhum produto. Cadastre na aba Produtos.</small>'}
 const tot=()=>cart.reduce((s,c)=>s+c.q*P.find(p=>p.id==c.id).preco,0);
 function add(id){const c=cart.find(x=>x.id==id);c?c.q++:cart.push({id,q:1});ct()}
 function chg(id,d){const c=cart.find(x=>x.id==id);c.q+=d;if(c.q<1)cart=cart.filter(x=>x!=c);ct()}
 function ct(){cart=cart.filter(c=>P.find(p=>p.id==c.id));$('ct').innerHTML=cart.length?cart.map(c=>{const p=P.find(x=>x.id==c.id);return `<div class="it"><b>${c.q}x</b><div class="i"><div>${esc(p.nome)}</div><small>NCM ${esc(p.ncm)}</small><div><b>${R(p.preco*c.q)}</b></div></div><div class="q"><button onclick="chg('${p.id}',-1)">−</button><button onclick="chg('${p.id}',1)">+</button></div></div>`}).join(''):'<small>Carrinho vazio</small>';
 $('fin').textContent='FINALIZAR E ENVIAR PARA NFF - '+R(tot())}
 function mask(e){let v=e.value.replace(/\D/g,'').slice(0,14);e.value=v.length<=11?v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'):v.replace(/(\d{2})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1/$2').replace(/(\d{4})(\d{1,2})$/,'$1-$2')}
-function mkJson(s){return{cpf_cliente:s.cpf,total_venda:s.total,itens:s.itens}}
+function mkJson(s){return{cpf_cliente:s.cpf,total_venda:s.total,itens:s.itens.map(({ant,...r})=>r)}}
 async function send(s){const j=JSON.stringify(mkJson(s),null,2);if(C.copy)cp(j);try{await fetch(C.hook,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(mkJson(s))})}catch(e){}return j}
 async function fin(){if(!cart.length)return toast('Carrinho vazio');
-const itens=cart.map(c=>{const p=P.find(x=>x.id==c.id);return{nome:p.nome,quantidade:c.q,valor_unitario:+p.preco,ncm:p.ncm,cfop:p.cfop,csosn:p.csosn,unidade:p.un}});
+const itens=cart.map(c=>{const p=P.find(x=>x.id==c.id);return{nome:p.nome,quantidade:c.q,valor_unitario:+p.preco,ncm:p.ncm,cfop:p.cfop,csosn:p.csosn,unidade:p.un,ant:p.ant??''}});
 const s={id:Date.now(),data:new Date().toISOString(),cpf:$('cpf').value.replace(/\D/g,''),total:+tot().toFixed(2),itens};H.unshift(s);W('v',H);cart=[];await send(s);
 md(`<h3 style="color:#1a8f3c">✔ Venda finalizada</h3><p>Total: <b>${R(s.total)}</b><br>Dados enviados ao MacroDroid${C.copy?' e copiados para a área de transferência':''}.</p><button class="pri" style="width:100%" onclick="cm();vVender()">OK</button>`);vVender()}
 /* ===== Scanner ===== */
-function scan(cb){md('<h3>Aponte para o código de barras</h3><div id="rd" style="width:100%"></div><button style="width:100%;margin-top:10px" onclick="cm()">Cancelar</button>');
-scanner=new Html5Qrcode('rd');scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:160}},t=>{beep();cm();cb(t)},()=>{}).catch(e=>{toast('Não foi possível abrir a câmera');cm()})}
-function onScan(t){const p=P.find(x=>x.code==t);if(p){add(p.id);toast(p.nome+' adicionado')}else{go(1);editP(null,false,t)}}
+function scan(cb){$('md2').innerHTML='<h3>Aponte para o código de barras</h3><div id="rd" style="width:100%"></div><button style="width:100%;margin-top:10px" onclick="cm2()">Cancelar</button>';$('ov2').style.display='flex';
+scanner=new Html5Qrcode('rd');scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:160}},t=>{beep();cm2();cb(t)},()=>{}).catch(e=>{toast('Não foi possível abrir a câmera');cm2()})}
+let _sc='';
+function onScan(t){const p=P.find(x=>x.code==t);if(p){add(p.id);toast(p.nome+' adicionado')}else{_sc=t;md('<h3>Produto não encontrado</h3><p>Código <b>'+esc(t)+'</b> não encontrado no catálogo. Deseja cadastrar agora?</p><div class="row"><button onclick="cm()">Cancelar</button><button class="pri" onclick="cadCode()">Cadastrar Produto</button></div>')}}
+function cadCode(){editP(null,false,_sc);eanLook()}
 /* ===== Produtos ===== */
 const NCMS=[['Mouse','84716053'],['Teclado','84716052'],['Cabo USB/Dados','85444200'],['Adaptador/Plugue','85366990'],['Smartphone','85171300'],['Fone de ouvido','85183000'],['Caixa de som','85182100'],['Carregador/Fonte','85044010'],['Bateria Li-ion','85076000'],['Pen drive','85235110'],['HD','84717012'],['Webcam','85258929'],['Capa/Película','39269090'],['Televisor','85287200'],['Notebook','84713019']];
 function vProd(){$('v').innerHTML=`<button class="pri" style="width:100%;margin-bottom:10px" onclick="editP(null)">+ Novo Produto</button><input id="pq" placeholder="Buscar produto..." oninput="pLs()"><div class="card" id="pls"></div>`;pLs()}
 function pLs(){const q=($('pq')?.value||'').toLowerCase();const l=P.filter(p=>!q||p.nome.toLowerCase().includes(q)||p.code.includes(q));
-$('pls').innerHTML=l.length?l.map(p=>`<div class="it"><div class="i"><b>${esc(p.nome)}</b><br><small>${esc(p.code)||'sem código'} · NCM ${esc(p.ncm)}</small><div><b>${R(p.preco)}</b></div></div><button onclick="editP('${p.id}')">Editar</button><button class="dg" onclick="delP('${p.id}')">✕</button></div>`).join(''):'<small>Nenhum produto cadastrado.</small>'}
+$('pls').innerHTML=l.length?l.map(p=>`<div class="it"><div class="i"><b>${esc(p.nome)}</b><br><small>${esc(p.code)||'sem código'} · NCM ${esc(p.ncm)}</small><div>${pv(p)}</div></div><button onclick="editP('${p.id}')">Editar</button><button class="dg" onclick="delP('${p.id}')">✕</button></div>`).join(''):'<small>Nenhum produto cadastrado.</small>'}
 function delP(id){if(confirm('Excluir produto?')){P=P.filter(p=>p.id!=id);W('p',P);pLs()}}
-function editP(id,photo,code){const p=P.find(x=>x.id==id)||{code:code||'',nome:'',preco:'',ncm:'',cfop:C.cfop,csosn:C.csosn,un:'UN'};
+function editP(id,photo,code){const p=P.find(x=>x.id==id)||{code:code||'',nome:'',preco:'',ant:'',ncm:'',cfop:C.cfop,csosn:C.csosn,un:'UN'};
 md(`<h3>${id?'Editar':'Cadastro Rápido'}</h3>
 <div class="card" style="background:#f7f9fc"><b>Identificar com IA (Gemini)</b><div class="row" style="margin:8px 0"><button onclick="$('ph').click()"><i data-lucide="camera"></i> Foto</button><button onclick="scan(t=>{$('f_code').value=t;eanLook()})"><i data-lucide="scan-barcode"></i> Código</button></div>
 <input type="file" id="ph" accept="image/*" capture="environment" hidden onchange="$('phs').textContent='Foto pronta ✔'"><small id="phs"></small>
 <div class="row" style="margin-top:8px"><input id="hint" placeholder="Diga marca ou modelo para ajudar a IA..." style="flex:1"><button style="flex:0 0 54px;height:48px" onclick="mic()"><i data-lucide="mic"></i></button></div>
 <button class="pri" style="width:100%" onclick="ia()">Identificar com IA</button><div id="iaerr" style="color:#b00020;font-size:13px;margin-top:8px;word-break:break-word"></div></div>
 <label>Código de Barras</label><div class="row"><input id="f_code" value="${esc(p.code)}" inputmode="numeric" style="flex:1"><button style="flex:0 0 110px;height:48px" onclick="eanLook()">Consultar</button></div>
-<label>Nome</label><input id="f_nome" value="${esc(p.nome)}"><label>Preço (R$)</label><input id="f_preco" value="${p.preco}" inputmode="decimal">
+<label>Nome</label><input id="f_nome" value="${esc(p.nome)}"><div class="row"><div><label>Preço de Venda (R$)</label><input id="f_preco" value="${p.preco}" inputmode="decimal"></div><div><label>Valor Anterior / Custo (R$) <small>opcional</small></label><input id="f_ant" value="${p.ant??''}" inputmode="decimal"></div></div>
 <label>NCM (8 dígitos) — toque para escolher</label><input id="f_ncm" value="${esc(p.ncm)}" inputmode="numeric" maxlength="8"><div class="ncm">${NCMS.map(n=>`<button onclick="$('f_ncm').value='${n[1]}'">${n[0]}</button>`).join('')}</div>
 <div class="row"><div><label>CFOP</label><input id="f_cfop" value="${p.cfop}"></div><div><label>CSOSN</label><input id="f_csosn" value="${p.csosn}"></div><div><label>Unid.</label><input id="f_un" value="${p.un}"></div></div>
 <button class="cta" onclick="saveP('${id||''}')">SALVAR NO CATÁLOGO</button>
 <small style="display:block;margin-top:8px;color:#667">Confira NCM/CFOP/CSOSN com seu contador.</small>`);if(photo)setTimeout(()=>$('ph').click(),300)}
-function saveP(id){const o={id:id||String(Date.now()),code:$('f_code').value.trim(),nome:$('f_nome').value.trim(),preco:parseFloat(String($('f_preco').value).replace(',','.')),ncm:$('f_ncm').value.replace(/\D/g,''),cfop:$('f_cfop').value||C.cfop,csosn:$('f_csosn').value||C.csosn,un:$('f_un').value||'UN'};
+function saveP(id){const o={id:id||String(Date.now()),code:$('f_code').value.trim(),nome:$('f_nome').value.trim(),preco:pf($('f_preco').value),ant:isNaN(pf($('f_ant').value))?'':pf($('f_ant').value),ncm:$('f_ncm').value.replace(/\D/g,''),cfop:$('f_cfop').value||C.cfop,csosn:$('f_csosn').value||C.csosn,un:$('f_un').value||'UN'};
 if(!o.nome||isNaN(o.preco))return toast('Informe nome e preço');if(o.ncm.length!=8)return toast('NCM precisa ter 8 dígitos');
 const i=P.findIndex(p=>p.id==o.id);i>=0?P[i]=o:P.push(o);W('p',P);cm();render()}
 async function eanLook(){const c=$('f_code').value.trim();if(!c)return toast('Informe o código');toast('Consultando...');
@@ -175,8 +181,8 @@ if(!ok){d.setTextColor(255);d.setFontSize(18);d.text('Dufre PDV - Relatório de 
 d.setTextColor(0);d.setFontSize(11);
 d.text('Total: '+R(l.reduce((a,s)=>a+s.total,0))+'   |   Vendas: '+l.length,14,34);
 d.autoTable({startY:40,head:[['Data','Itens','CPF/CNPJ','Total']],body:l.map(s=>[new Date(s.data).toLocaleString('pt-BR'),s.itens.map(i=>i.quantidade+'x '+i.nome).join('; '),s.cpf||'-',R(s.total)]),headStyles:{fillColor:[255,94,0]},styles:{fontSize:9}});d.save('dufre-vendas.pdf')}
-function xls(){const rows=[];fl().forEach(s=>s.itens.forEach(i=>rows.push({Data:new Date(s.data).toLocaleString('pt-BR'),'CPF/CNPJ':s.cpf,Produto:i.nome,Qtd:i.quantidade,'Valor Unit.':i.valor_unitario,Subtotal:i.quantidade*i.valor_unitario,NCM:i.ncm,CFOP:i.cfop,CSOSN:i.csosn,Un:i.unidade,'Total Venda':s.total})));
-const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Vendas');XLSX.writeFile(wb,'dufre-vendas.xlsx')}
+function xls(){const rows=[];fl().forEach(s=>s.itens.forEach(i=>rows.push({Data:new Date(s.data).toLocaleString('pt-BR'),'CPF/CNPJ':s.cpf,Produto:i.nome,Qtd:i.quantidade,'Valor Unit.':i.valor_unitario,'Valor Anterior/Custo':i.ant??'',Subtotal:i.quantidade*i.valor_unitario,NCM:i.ncm,CFOP:i.cfop,CSOSN:i.csosn,Un:i.unidade,'Total Venda':s.total})));
+const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Vendas');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(P.map(p=>({'Código':p.code,Nome:p.nome,'Preço de Venda':p.preco,'Valor Anterior/Custo':p.ant??'',NCM:p.ncm,CFOP:p.cfop,CSOSN:p.csosn,Un:p.un}))),'Produtos');XLSX.writeFile(wb,'dufre-vendas.xlsx')}
 function bkE(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({p:P,v:H,c:C})],{type:'application/json'}));a.download='dufre-backup-'+today()+'.json';a.click()}
 function bkI(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.p)||!Array.isArray(d.v))throw 0;P=d.p;H=d.v;if(d.c)C=Object.assign(C,d.c);W('p',P);W('v',H);W('c',C);toast('Backup restaurado');render()}catch(e){toast('Arquivo inválido')}};r.readAsText(f)}
 /* ===== Config ===== */
