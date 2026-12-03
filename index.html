@@ -17,8 +17,9 @@
 :root{--n:#072D54;--o:#FF5E00;--bg:#F4F6F9;--t:#10233a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--t);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{background:linear-gradient(180deg,#0a3a6b,var(--n));color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 44px}
-header img{max-height:48px;width:auto;height:auto;display:block}
+header{background:#072D54;color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 12px 40px}
+header img{height:68px;width:auto;max-width:90%;object-fit:contain;mix-blend-mode:lighten;display:block}
+header .logo{display:flex;justify-content:center;max-width:100%}
 header b{font-size:28px;letter-spacing:.5px}
 main{background:var(--bg);margin:-26px auto 0;border-radius:26px 26px 0 0;position:relative;padding:18px 14px;max-width:640px;min-height:72vh;box-shadow:0 -4px 14px #0002}
 .card{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 3px 12px #072d5418}
@@ -148,10 +149,10 @@ function iaErr(m){const b=$('iaerr');if(b)b.textContent=m?'⚠ '+m:''}
 async function ia(){const key=(C.key||'').trim();if(!key)return toast('Informe a chave Gemini em Config');const f=$('ph').files[0],hint=$('hint').value.trim();if(!f&&!hint)return toast('Tire uma foto ou digite uma dica');
 iaErr('');toast('IA identificando...');
 const parts=[{text:'Você é especialista fiscal brasileiro em produtos de informática e eletrônicos. Identifique o produto e responda SOMENTE JSON estrito: {"nome":"Nome curto para nota fiscal","ncm":"8 dígitos NCM"}. Dica do usuário (marca/modelo): '+(hint||'nenhuma')}];
-const url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key);
+const MODELS=['gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-2.0-flash'],mk=m=>'https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key);
 try{if(f)parts.push({inline_data:{mime_type:'image/jpeg',data:await img64(f)}});
-const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}})});
-const raw=await r.text();let d=null;try{d=JSON.parse(raw)}catch(_){}
+const body=JSON.stringify({contents:[{parts}],generationConfig:{responseMimeType:'application/json'}});let r,raw,d=null;
+for(const m of MODELS){r=await fetch(mk(m),{method:'POST',headers:{'Content-Type':'application/json'},body});raw=await r.text();d=null;try{d=JSON.parse(raw)}catch(_){}if(r.status!=404&&!/no longer available/i.test(d?.error?.message||''))break;console.warn('Modelo indisponível, tentando próximo:',m)}
 if(!r.ok)throw new Error('HTTP '+r.status+': '+(d?.error?.message||raw.slice(0,200)||r.statusText));
 const cand=d?.candidates?.[0];if(!cand)throw new Error('Sem resposta da IA'+(d?.promptFeedback?.blockReason?' (bloqueado: '+d.promptFeedback.blockReason+')':''));
 const t=(cand.content?.parts||[]).map(x=>x.text||'').join('').replace(/```json|```/g,'').trim();if(!t)throw new Error('Resposta vazia (motivo: '+(cand.finishReason||'?')+')');
