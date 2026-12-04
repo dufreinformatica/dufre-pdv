@@ -6,7 +6,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" id="mf"><link rel="apple-touch-icon" href="./icone.jpg"><link rel="icon" href="./icone.jpg">
+<link rel="manifest" id="mf"><link rel="apple-touch-icon" href="./icone.png"><link rel="icon" href="./icone.png">
 <title>Dufre PDV</title>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -66,12 +66,12 @@ label{font-size:12px;color:#667;font-weight:600}
 .cpfrow{display:flex;gap:8px;margin-bottom:10px}.cpfrow button{flex:1;padding:10px 6px;font-size:12px}
 .freq{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.freq button{flex:0 0 auto;padding:8px 12px;font-size:12px;border-radius:999px;background:#fff;border:1px solid #d5dbe3;white-space:nowrap}
 </style></head><body>
-<header><div class="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><img src="./logo.jpg" alt="DUFRE PDV" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none;font-weight:800;font-size:26px">DUFRE PDV</span></div></header>
+<header><div class="logo" style="touch-action:manipulation;user-select:none;-webkit-user-select:none"><img src="./logo.png" alt="DUFRE PDV" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none;font-weight:800;font-size:26px">DUFRE PDV</span></div></header>
 <main id="v"></main>
 <nav id="nav"></nav>
 <div class="ov" id="ov" onclick="if(event.target==this)cm()"><div id="md"></div></div>
 <div class="ov" id="ov2" style="z-index:45" onclick="if(event.target==this)cm2()"><div id="md2"></div></div>
-<div id="lock"><div class="logo" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 20px;touch-action:manipulation;user-select:none;-webkit-user-select:none"><img src="./logo.jpg" alt="DUFRE PDV" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none;font-weight:800;font-size:34px">DUFRE PDV</span><h2 style="margin:0">Ativação do Sistema</h2></div><p id="lm" style="margin:0;opacity:.85">Informe a chave de ativação enviada pela Dufre.</p>
+<div id="lock"><div class="logo" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 20px;touch-action:manipulation;user-select:none;-webkit-user-select:none"><img src="./logo.png" alt="DUFRE PDV" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span style="display:none;font-weight:800;font-size:34px">DUFRE PDV</span><h2 style="margin:0">Ativação do Sistema</h2></div><p id="lm" style="margin:0;opacity:.85">Informe a chave de ativação enviada pela Dufre.</p>
 <div>ID do Aparelho<div class="id" id="did"></div></div><button class="pri" onclick="cp(dev)">Copiar ID</button>
 <input id="key" placeholder="Chave de Ativação" autocapitalize="characters"><button class="pri" style="width:100%;max-width:380px" onclick="act()">Ativar Sistema</button>
 <button onclick="adminAsk()" aria-label="Administrador" style="position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));right:14px;background:none;color:#fff;opacity:.35;padding:10px"><i data-lucide="lock"></i></button></div>
@@ -315,7 +315,7 @@ $('v').innerHTML=`<div class="card"><small>Faturamento acumulado em ${y}</small>
 <div class="row"><button onclick="bkE()">Exportar Backup</button><button onclick="$('bki').click()">Importar Backup</button></div><input type="file" id="bki" accept=".json" hidden onchange="bkI(this.files[0])">`}
 function fl(){const n=new Date();return H.filter(s=>{const d=new Date(s.data);return flt=='all'||(flt=='hoje'&&d.toDateString()==n.toDateString())||(flt=='mes'&&d.getMonth()==n.getMonth()&&d.getFullYear()==n.getFullYear())})}
 async function resend(id){const s=H.find(x=>x.id==id);if(!s)return;toast('Reenviando...');const st=await send(s);s.nff=st;W('v',H);vHist();toast(st==='ok'?'Venda reenviada — NFF confirmado':st==='pendente'?'Reenviado sem confirmação':'Falha no reenvio — tente novamente')}
-function banner64(){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);ok({d:c.toDataURL('image/png'),w:c.width,h:c.height})}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src='banner.jpg'})}
+function banner64(){return new Promise(ok=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);ok({d:c.toDataURL('image/png'),w:c.width,h:c.height})}catch(e){ok(null)}};im.onerror=()=>ok(null);im.src='banner.png'})}
 async function pdf(){const l=fl(),d=new jspdf.jsPDF(),b=await banner64();d.setFillColor(7,45,84);d.rect(0,0,210,28,'F');
 let ok=false;if(b){try{const h=20,w=Math.min(h*b.w/b.h,120);d.addImage(b.d,'PNG',(210-w)/2,4,w,h);ok=true}catch(e){}}
 if(!ok){d.setTextColor(255);d.setFontSize(18);d.text('Dufre PDV - Relatório de Vendas',14,17)}
@@ -335,7 +335,7 @@ function saveC(){C={api:$('c_api').value.trim(),hook:$('c_hook').value.trim(),co
 function demo(){[['Mouse C3 Tech c/ Fio',35,'84716053'],['Cabo USB-C Turbo',25,'85444200'],['Teclado USB ABNT2',59.9,'84716052'],['Fone de Ouvido P2',29.9,'85183000'],['Pen Drive 32GB',39.9,'85235110']].forEach((x,i)=>P.push({id:'d'+Date.now()+i,code:'',nome:x[0],preco:x[1],ncm:x[2],cfop:C.cfop,csosn:C.csosn,un:'UN'}));W('p',P);toast('Produtos de exemplo adicionados')}
 /* ===== Init ===== */
 gate();document.addEventListener('visibilitychange',()=>{if(!document.hidden)gate()});
-try{let ic='icone.jpg',st='./';try{ic=new URL('icone.jpg',location.href).href;st=new URL('./',location.href).href}catch(e){}
+try{let ic='icone.png',st='./';try{ic=new URL('icone.png',location.href).href;st=new URL('./',location.href).href}catch(e){}
 const mf={name:'Dufre PDV',short_name:'Dufre PDV',display:'standalone',orientation:'portrait',start_url:st,background_color:'#072D54',theme_color:'#072D54',icons:[{src:ic,sizes:'192x192',type:'image/png',purpose:'any'},{src:ic,sizes:'512x512',type:'image/png',purpose:'any'}]};
 $('mf').setAttribute('href','data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(mf)))}catch(e){console.warn('manifest',e)}
 </script></body></html>
